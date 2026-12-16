@@ -121,6 +121,15 @@ class Settings::AiPromptsTest < ApplicationSystemTestCase
     assert_no_selector "#ai-prompt-save-confirm-dialog"
     assert_text "AI prompts updated"
     assert_equal "Second custom prompt", @user.family.reload.ai_prompt(:categorizer_openai)
+
+    Capybara.reset_sessions!
+    visit settings_ai_prompts_path
+    assert_current_path new_session_path, ignore_query: true
+
+    login_as @user
+    visit settings_ai_prompts_path
+    click_button "Save prompts"
+    assert_selector "#ai-prompt-save-confirm-dialog", visible: true
   end
 
   test "resetting prompt confirms with custom modal and restores default text" do
