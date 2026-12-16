@@ -63,7 +63,6 @@ class Category < ApplicationRecord
   OTHER_INVESTMENTS_COLOR = "#e99537"
   TRANSFER_COLOR = "#444CE7"
   PAYMENT_COLOR = "#db5a54"
-  TRADE_COLOR = "#e99537"
 
   ICON_KEYWORDS = {
     /income|salary|paycheck|wage|earning/                          => "circle-dollar-sign",
