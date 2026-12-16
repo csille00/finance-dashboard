@@ -9,6 +9,7 @@ class InvitationsControllerTest < ActionDispatch::IntegrationTest
   test "should get new" do
     get new_invitation_url
     assert_response :success
+    assert_select "option[value=?]", "guest"
     assert_select "option[value=?]", "member"
     assert_select "option[value=?]", "admin"
   end
@@ -184,6 +185,7 @@ class InvitationsControllerTest < ActionDispatch::IntegrationTest
   test "should get bulk_new" do
     get bulk_new_invitations_url
     assert_response :success
+    assert_select "option[value=?]", "guest"
     assert_select "option[value=?]", "member"
     assert_select "option[value=?]", "admin", count: 0
   end
