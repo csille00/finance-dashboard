@@ -1,5 +1,8 @@
 require "test_helper"
 require "socket"
+# Chrome 158 vs Capybara 3.40.0: without this, every system test fails in
+# teardown. See the file for the detail.
+require Rails.root.join("test/support/capybara_chrome_storage_clear").to_s
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   DEFAULT_VIEWPORT_WIDTH = 1400
